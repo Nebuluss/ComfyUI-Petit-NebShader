@@ -36,10 +36,14 @@ class Renderer:
         finish="",
         mode="Mix",
         knobs=None,
+        face_points=None,
     ):
         self.knobs = knobs or {}
         self.name = name
-        self.kind, self.key = TITLES[name]
+        self.face_points = face_points
+        self.kind, self.key = (
+            ("face", None) if face_points is not None else TITLES[name]
+        )
         self.w, self.h = w, h
         self.fps, self.strength, self.speed, self.start = fps, strength, speed, start
         self.steps = steps
@@ -132,7 +136,9 @@ class Renderer:
         self.tex("result", w, h, fmt=GL_RGBA16)
         self.tex("blank", 1, 1)
         self.video = self.kind in ("style", "local")
-        if self.video:
+        if self.kind == "face":
+            pass  # The face pass samples the original plate directly.
+        elif self.video:
             common = read(VIDEO / "common.glsl")
             if self.kind == "style":
                 common += f"\n#define STYLE {self.key}\n"
@@ -198,6 +204,11 @@ void main(){
     outPixel=vec4(mix(base,clamp(fx,0.,1.),m*amount),1.);
 }"""
         )
+        if self.kind == "face":
+            post = post.replace(
+                "out vec4 outPixel;", "out vec4 outPixel;\nuniform vec2 pt[7];"
+            )
+            post = post.replace("m*amount", "amount")
         self.program("post", post)
 
     def pair(self, label, w, h, near=False):
@@ -226,6 +237,12 @@ void main(){
             glUniform1i(loc(name), i)
 
         if key == "post":
+            if self.kind == "face":
+                glUniform2fv(
+                    loc("pt[0]"),
+                    7,
+                    np.asarray(self.face_points[index], dtype=np.float32),
+                )
             for i, (name, tex) in enumerate(
                 zip(("original", "processed", "matte"), inputs)
             ):
@@ -389,7 +406,8 @@ void main(){
         inputs = self.advance() if self.kind == "multi" else []
         if not download:
             return
-        self.draw("image", "fx", inputs, index)
+        if self.kind != "face":
+            self.draw("image", "fx", inputs, index)
         self.draw("post", "result", ["plate", "fx", "mask"], index)
         a = np.empty((self.h, self.w, 3), np.uint16)
         glReadPixels(0, 0, self.w, self.h, GL_RGB, GL_UNSIGNED_SHORT, a)

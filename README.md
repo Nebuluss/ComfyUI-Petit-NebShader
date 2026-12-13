@@ -1,6 +1,20 @@
 # Petit NebShader
 
-## Face tracking demo
+## Face Track and Face Paint
+
+[![ComfyUI demo showing a tracked hat, clown makeup and both together](example_workflows/Neb-Face-Nodes.jpg)](https://raw.githubusercontent.com/Nebuluss/ComfyUI-Petit-NebShader/main/example_workflows/Neb-Face-Nodes.mp4)
+
+[Watch the ComfyUI walkthrough](https://raw.githubusercontent.com/Nebuluss/ComfyUI-Petit-NebShader/main/example_workflows/Neb-Face-Nodes.mp4) · [Download the workflow](example_workflows/Neb%20V3%20-%20Face%20Paint.json)
+
+1. For these two nodes, install the optional Face Mesh dependency with `python -m pip install mediapipe==0.10.21` in the ComfyUI environment. Restart ComfyUI.
+2. Load the workflow and choose your own short, single-face clip in Load Video. Replace the placeholder `Portrait.mp4`. Start with a few seconds at 720p. This graph keeps the image batch in memory.
+3. Pick **Clown**, **Hat only** or **Clown + hat**. Adjust strength and hat scale, then run. This example connects the source frame rate to Create Video and exports a silent clip. The walkthrough shortens the wait for rendering.
+
+Face Track returns a reusable face mask with openings for the eyes and mouth. The example crops 26% from each side for detection only. Lower **center_crop** toward zero if the face moves off center. Tracking stops and reports the frame if it loses the face.
+
+**Inpaint brows** uses OpenCV Telea inpainting on narrow eyebrow regions before the makeup pass. The face paint and hat use landmark-driven GLSL. These are fixed effects, with no text-to-image model. Hair, hands and other objects can pass behind the drawn hat.
+
+### Earlier shader test
 
 [![Clown makeup comparison, original on the left and tracked makeup on the right](example_workflows/Neb-Clown.jpg)](https://raw.githubusercontent.com/Nebuluss/ComfyUI-Petit-NebShader/main/example_workflows/Neb-Clown-Compare.mp4)
 

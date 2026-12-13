@@ -431,3 +431,7 @@ WEB_DIRECTORY = "./web"
 NODE_CLASS_MAPPINGS.update(v3.NODES)
 for key in v3.NODES:
     NODE_DISPLAY_NAME_MAPPINGS[key] = "Neb V3 • " + key[5:]
+
+from . import face
+NODE_CLASS_MAPPINGS.update(NebFaceTrack=face.Track,NebFacePaint=face.Paint)
+NODE_DISPLAY_NAME_MAPPINGS.update(NebFaceTrack="Neb V3 • Face Track",NebFacePaint="Neb V3 • Face Paint")
