@@ -425,3 +425,9 @@ NODE_DISPLAY_NAME_MAPPINGS["NebShaderLocalLLM"] = "Neb • Local LLM"
 NODE_CLASS_MAPPINGS["NebShaderExport"] = RenderStack
 for key in list(studio.NODES) + ["NebShaderExport"]:
     NODE_DISPLAY_NAME_MAPPINGS[key] = "Neb V2 • " + key[9:]
+
+from . import v3
+WEB_DIRECTORY = "./web"
+NODE_CLASS_MAPPINGS.update(v3.NODES)
+for key in v3.NODES:
+    NODE_DISPLAY_NAME_MAPPINGS[key] = "Neb V3 • " + key[5:]

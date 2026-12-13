@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petit NebShader · Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9ecf5;background:#11141a;font:14px/1.45 system-ui,sans-serif;color-scheme:dark}
+header{background:#151920;position:sticky;top:0;padding:20px 26px 15px;border-bottom:1px solid #343943;z-index:2}
+.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:23px;margin:0 auto 0 0;letter-spacing:-.7px;font-weight:650}h1 span{color:#8ce4c6;font-weight:400}
+nav{margin-top:17px;gap:7px}input,button,a{font:inherit;border:1px solid #3e4655;border-radius:8px;color:inherit;background:#1a202b;padding:7px 12px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,button:focus-visible{border-color:#8ce4c6;background:#222f35}input{width:min(225px,65vw);cursor:text}
+button[aria-pressed=true]{background:#92e7cc;color:#0f2820;border-color:transparent;font-weight:600}
+#count{margin-left:auto;color:#aab5c5;font-size:13px;font-variant-numeric:tabular-nums}
+main{padding:16px 26px 28px}#help{color:#aab5c5;margin:0 0 16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:16px}
+article{min-width:0;position:relative}article button{width:100%;padding:0;text-align:left;overflow:hidden;background:#1a1f28;border-radius:11px;display:block}
+article button[aria-current=true]{outline:2px solid #8ce4c6}
+img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+small{display:block;color:#9daabf;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;padding:12px 14px 0}
+b{font-size:15px;font-weight:570;display:block;padding:2px 14px 13px;text-transform:capitalize}
+article a{position:absolute;right:9px;top:9px;padding:4px 8px;background:#10151de8;font-size:12px}
+#viewer{position:fixed;inset:0;background:#121718;z-index:5}#viewer button{margin:10px 24px}iframe{display:block;width:100%;height:calc(100% - 60px);border:0}
+</style></head>
+<body><header><div class="row"><h1>Petit NebShader <span>/ Gallery</span></h1>
+<input type="search" placeholder="Search shaders" aria-label="Search shaders"><button id="studies">43 live studies ↗</button><button id="close" aria-label="Close">✕</button></div>
+<nav><span id="count"></span></nav></header>
+<main><p id="help"></p><div id="grid"></div></main>
+<div id="viewer" hidden><button id="back">← Back to gallery</button><iframe title="Shader Skills studies" sandbox="allow-scripts allow-downloads"></iframe></div>
+<script>
+const $=s=>document.querySelector(s), current=new URLSearchParams(location.search).get("current");
+const labels={all:"All",style:"Video styles",local:"Local effects",scene:"Scenes",multi:"Multipass"};
+const tips={all:"Select a thumbnail to load its shader. Video styles and local effects use the input clip. Scenes generate new imagery.",style:"These 11 styles process the video frame. Use a mask to limit the effect.",local:"The original operators expect specific subjects, colours or horizons. An external mask limits the final blend.",scene:"Generated scenes replace the input at full strength. Try Screen at 40% for an overlay.",multi:"These shaders use cached textures or a simulation. Preview advances the intermediate frames."};
+const send=value=>parent.postMessage({type:"neb-v3",value},location.origin);
+let items=[],filter="all";
+function study(key){$("#viewer").hidden=false;$("iframe").src="studies.html?scene="+encodeURIComponent(key)}
+function back(){$("#viewer").hidden=true;$("iframe").src="about:blank"}
+$("#close").onclick=()=>send(null);$("#studies").onclick=()=>study("forest-lod");$("#back").onclick=back;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#viewer").hidden?send(null):back()});
+for (const [k,v] of Object.entries(labels)){
+ const b=document.createElement("button");b.textContent=v;b.dataset.filter=k;b.onclick=()=>{filter=k;render()};$("nav").insertBefore(b,$("#count"));
+}
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===filter));
+ const q=$("input").value.trim().toLowerCase().replaceAll("-"," ");
+ const show=items.filter(i=>(filter==="all"||filter===i.kind)&&i.name.toLowerCase().replaceAll("-"," ").includes(q));
+ $("#count").textContent=show.length+" / "+items.length;$("#help").textContent=tips[filter];
+ $("#grid").replaceChildren();
+ for(const item of show){
+  const card=document.createElement("article"),b=document.createElement("button"),img=new Image(),label=document.createElement("small"),title=document.createElement("b");
+  img.alt="";img.src="thumbs/"+String(item.id).padStart(2,"0")+".webp";
+  title.textContent=item.name.split(" / ")[1].replaceAll("-"," ");label.textContent=labels[item.kind];
+  b.append(img,label,title);b.setAttribute("aria-current",item.name===current);
+  b.onclick=()=>send(item.name);card.append(b);
+  if(["multi","scene"].includes(item.kind)){const a=document.createElement("a");a.textContent="Live";a.href="studies.html?scene="+item.key;a.onclick=e=>{e.preventDefault();study(item.key)};card.append(a)}
+  $("#grid").append(card)
+ }
+ window.scrollTo(0,0);
+}
+$("input").oninput=render;
+fetch("catalog.json").then(r=>r.json()).then(data=>{items=data;render()}).catch(e=>$("#help").textContent=e.message);
+</script></body></html>

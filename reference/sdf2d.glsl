@@ -308,4 +308,3 @@ float jfaDistance2D(vec2 pixelCenter, vec4 jfaSample, float pixelWorldSize) {
     float s = (jfaSample.w < 0.0) ? -1.0 : 1.0;
     return s * length(pixelCenter - jfaSample.xy) * max(pixelWorldSize, 0.0);
 }
-

@@ -147,4 +147,3 @@ float sdfThickness(vec3 p, vec3 n, float maxDepth) {
     }
     return acc / 4.0;
 }
-

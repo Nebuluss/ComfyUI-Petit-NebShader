@@ -247,4 +247,3 @@ float foliageCoverAO(float contactWeight, float minAO) {
     float floorAO = clamp(minAO, 0.0, 1.0);
     return mix(1.0, floorAO, clamp(contactWeight, 0.0, 1.0));
 }
-

@@ -100,4 +100,3 @@ vec3 hash32(vec2 p) {
     ivec2 q = ivec2(floor(p));
     return uintToUnit(pcg3d(uvec3(q.x, q.y, 0x9E37u)));
 }
-

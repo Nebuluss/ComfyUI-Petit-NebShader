@@ -49,4 +49,3 @@ void orthoRay(mat3 cam, vec2 uv, float size, inout vec3 ro, out vec3 rd) {
 float projectedErrorPx(float worldError, float depth, float focal, float imageHeight) {
     return max(worldError, 0.0) * max(focal, 0.0) * max(imageHeight, 0.0) / (2.0 * max(depth, 1e-5));
 }
-

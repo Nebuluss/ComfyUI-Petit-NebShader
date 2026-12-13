@@ -28,4 +28,3 @@ float facadeWindowMask(vec2 uv, vec2 fill, vec2 footprint) {
     vec2 coverage = clamp((ia-ib)/w,0.0,1.0);
     return coverage.x*coverage.y;
 }
-

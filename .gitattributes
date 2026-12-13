@@ -1,0 +1,3 @@
+reference/*.glsl -text
+sources/**/*.glsl -text
+

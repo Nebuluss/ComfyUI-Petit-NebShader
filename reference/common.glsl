@@ -73,4 +73,3 @@ float almostIdentity(float x, float m, float n) {
     float t = x / m;
     return (a * t + b) * t * t + n;
 }
-

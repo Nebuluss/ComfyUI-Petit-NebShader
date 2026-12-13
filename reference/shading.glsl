@@ -101,4 +101,3 @@ float diffusePatchWeight(vec3 point, vec3 normal, vec3 center, vec3 patchNormal,
     float coupling = max(dot(normal, direction), 0.0) * max(dot(patchNormal, -direction), 0.0);
     return coupling * max(area, 0.0) / max(PI * distance2 + max(area, 0.0), 1e-10);
 }
-

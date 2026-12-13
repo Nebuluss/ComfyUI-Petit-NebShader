@@ -1,0 +1,730 @@
+{
+  "reference/architecture.glsl": [
+    "up1/skills/shader-art-coding/glsl/architecture.glsl",
+    "f5ca3e1e8153f9dac5e978c23a34e36b21edb6743ede3295cfb126d0bdc9dfed"
+  ],
+  "reference/atmosphere.glsl": [
+    "up1/skills/shader-art-coding/glsl/atmosphere.glsl",
+    "a29de3fed3c10e17de79a29381a3cc0511484ccbd185902fa12578da3d270a83"
+  ],
+  "reference/camera.glsl": [
+    "up1/skills/shader-art-coding/glsl/camera.glsl",
+    "731593811d802dff76c3deb251cea6ec117c63096f0b62d6ed2ab70b5067770c"
+  ],
+  "reference/color.glsl": [
+    "up1/skills/shader-art-coding/glsl/color.glsl",
+    "1d1638c56b5b4afcc5a8041acac65c9d7bb02abb5363916d99c31ae258f66c87"
+  ],
+  "reference/common.glsl": [
+    "up1/skills/shader-art-coding/glsl/common.glsl",
+    "5f9ddd147cab635dbfb9ec2b80ce76deaa79477cb71a419cf6c01c17b714e512"
+  ],
+  "reference/debug.glsl": [
+    "up1/skills/shader-art-coding/glsl/debug.glsl",
+    "b06ba3c04c5c1f07f0c9a0ec2920f17ad97a55018ef236274cb9106a61e85a5f"
+  ],
+  "reference/domain.glsl": [
+    "up1/skills/shader-art-coding/glsl/domain.glsl",
+    "aaa55797bef7244e804166001c63db8ecbfe9a8eec06e3bdf431c38ff2cdc557"
+  ],
+  "reference/foliage.glsl": [
+    "up1/skills/shader-art-coding/glsl/foliage.glsl",
+    "a89ae68d90501f0805f17239280b348fe6df1c942aa76151b743592969768e2e"
+  ],
+  "reference/hash.glsl": [
+    "up1/skills/shader-art-coding/glsl/hash.glsl",
+    "7709d29a2f707bf7214f95fcab36c486f5cb007f5c5ad5ae8f2e65dd39a35e74"
+  ],
+  "reference/intersect.glsl": [
+    "up1/skills/shader-art-coding/glsl/intersect.glsl",
+    "25462f79ddf3d0f459aa4eb2d0bafb2e60939915721c8b14db6c7da08877a0de"
+  ],
+  "reference/noise.glsl": [
+    "up1/skills/shader-art-coding/glsl/noise.glsl",
+    "66136b3bd57eba541190d72f0bc9def8fe1950d30430ddaf96155943505ee89d"
+  ],
+  "reference/operators.glsl": [
+    "up1/skills/shader-art-coding/glsl/operators.glsl",
+    "aa792dfcc5db34cdf8e491881456a8d0a0b7235410743a6fbcdb938f47b9161c"
+  ],
+  "reference/pattern.glsl": [
+    "up1/skills/shader-art-coding/glsl/pattern.glsl",
+    "233351821d48d14e7d7c0d88afb7990ab1bb154eb2903049e070d82e505b7f4c"
+  ],
+  "reference/post.glsl": [
+    "up1/skills/shader-art-coding/glsl/post.glsl",
+    "d9449c2d01058c9194bd66785684c856bf3fb10886404a01d05ac6640ac31268"
+  ],
+  "reference/raymarch.glsl": [
+    "up1/skills/shader-art-coding/glsl/raymarch.glsl",
+    "d5afa5d21b31da7ca0d0fbe4cc245630489191bb87b2e9c49ca0d3b920dd3d93"
+  ],
+  "reference/relativity.glsl": [
+    "up1/skills/shader-art-coding/glsl/relativity.glsl",
+    "78855100747aedddbf65af5f6a0f36cac8e8a7a57e3ce7668bd97966f178fc02"
+  ],
+  "reference/sdf2d.glsl": [
+    "up1/skills/shader-art-coding/glsl/sdf2d.glsl",
+    "01cfce96e07752473da207152afd38ea0662abe95f2f124a40bb78edb8eb273c"
+  ],
+  "reference/sdf3d.glsl": [
+    "up1/skills/shader-art-coding/glsl/sdf3d.glsl",
+    "dde55da530c3f99275b99131874afc9b6474e865ef042ad631ac40e2cee4d646"
+  ],
+  "reference/shading.glsl": [
+    "up1/skills/shader-art-coding/glsl/shading.glsl",
+    "c325df2bc58a13fa86c4b815866c24ed77c683eb997e2990643a2859a33dff9b"
+  ],
+  "reference/splat.glsl": [
+    "up1/skills/shader-art-coding/glsl/splat.glsl",
+    "93087b66e99b49278bcb636a7275692fbd5c563f294940a8250bd0972f7641e4"
+  ],
+  "reference/temporal.glsl": [
+    "up1/skills/shader-art-coding/glsl/temporal.glsl",
+    "20a24dbf715c073544a8e0ce553bfd6a0ead0ff29fc008969241e4ae6230bc91"
+  ],
+  "reference/tonemap.glsl": [
+    "up1/skills/shader-art-coding/glsl/tonemap.glsl",
+    "47bf372507e8b8cdb9a3b00371971b1cede5090062827837525ed2c0d666699e"
+  ],
+  "reference/transfer.glsl": [
+    "up1/skills/shader-art-coding/glsl/transfer.glsl",
+    "39da90554634cfc97ae643e10587b08bde5107ec21d450dbff6b66b605d48f3c"
+  ],
+  "reference/volume.glsl": [
+    "up1/skills/shader-art-coding/glsl/volume.glsl",
+    "7693352481495fbc038d3ef779c3486e56ac494665c4867870c28aa6f38b16f5"
+  ],
+  "reference/water.glsl": [
+    "up1/skills/shader-art-coding/glsl/water.glsl",
+    "624595d631b20874b5799556e8f58df4f3a7334c3933cd332f207d6180105393"
+  ],
+  "sources/gallery/alpine-cache/buffer-a.glsl": [
+    "up1/gallery/alpine-cache/buffer-a.glsl",
+    "0192410cc8bbf3c26ef82b3e1141449e9d1bfae5657199b063fc6cd7f9cf15e0"
+  ],
+  "sources/gallery/alpine-cache/image.glsl": [
+    "up1/gallery/alpine-cache/image.glsl",
+    "682c93b32767ccc6531ccc133eaa0a72512a8b4a3c031e75d2f87bba012a722c"
+  ],
+  "sources/gallery/alpine-valley.glsl": [
+    "up1/gallery/alpine-valley.glsl",
+    "ad307ecb7e37851bab66fa901d87c43fa69452d8c0c6874420c437c70ac90986"
+  ],
+  "sources/gallery/banded-agate.glsl": [
+    "up1/gallery/banded-agate.glsl",
+    "3323f05b8824e19207bafb832e49008d208dd34488ddd105af5d7b604fef9953"
+  ],
+  "sources/gallery/cloudline-forest.glsl": [
+    "up1/gallery/cloudline-forest.glsl",
+    "44e44fcdef70dd8a74937bb7401ce9e03b5d7c0436284f6bc705f3807709d3da"
+  ],
+  "sources/gallery/coastal-water.glsl": [
+    "up1/gallery/coastal-water.glsl",
+    "dcd557b544904c6408e56838e9e5cb0561e00a5de303c76be9b28dc65a2b986d"
+  ],
+  "sources/gallery/comb-jelly.glsl": [
+    "up1/gallery/comb-jelly.glsl",
+    "4468b9d2f2901b2e208431c359e8802c9645c68a1d7720d663bdd310e45c9c0a"
+  ],
+  "sources/gallery/curled-leaf-transfer/buffer-a.glsl": [
+    "up1/gallery/curled-leaf-transfer/buffer-a.glsl",
+    "8fb12e9ca95a90245eacf4225da9cc06b18daf9ebfbb7b99d1b3841fd01e0a56"
+  ],
+  "sources/gallery/curled-leaf-transfer/image.glsl": [
+    "up1/gallery/curled-leaf-transfer/image.glsl",
+    "30dc5a75785923e8a7faabfcb33565b3d97eb80fca589666c310ea26c511b401"
+  ],
+  "sources/gallery/curled-leaf.glsl": [
+    "up1/gallery/curled-leaf.glsl",
+    "674c64c7f3c0ae196b55052c479454e02851b0d226d07e20259dca1f65d1677c"
+  ],
+  "sources/gallery/duct-smoke/advect-dye.glsl": [
+    "up1/gallery/duct-smoke/advect-dye.glsl",
+    "e3c112737bd0984c0548fe05f2c3af18a3d0486202ddbcb28205568ca4d25786"
+  ],
+  "sources/gallery/duct-smoke/buffer-a.glsl": [
+    "up1/gallery/duct-smoke/buffer-a.glsl",
+    "fd7251a3425350433884302a63459b88bbdc2aa1c729f722595e59b8b7b8279e"
+  ],
+  "sources/gallery/duct-smoke/divergence.glsl": [
+    "up1/gallery/duct-smoke/divergence.glsl",
+    "bad950aa1cff1491390752337df79349692555f65ed8cba93147846dc7a26807"
+  ],
+  "sources/gallery/duct-smoke/image.glsl": [
+    "up1/gallery/duct-smoke/image.glsl",
+    "a72f0e4fd3a238a48cd0817d1a903f97daf7838260a151d3ed782691a51da451"
+  ],
+  "sources/gallery/duct-smoke/mask.glsl": [
+    "up1/gallery/duct-smoke/mask.glsl",
+    "cbf2a6e8d35f882a8a8d9eaba24b12f593a880ec0fb239aa4730b586549c813d"
+  ],
+  "sources/gallery/duct-smoke/mg-coarsen.glsl": [
+    "up1/gallery/duct-smoke/mg-coarsen.glsl",
+    "8e728fd2176035b4c6fe2de8b17bf31c0f550d7e236129ee18c674a3051afc96"
+  ],
+  "sources/gallery/duct-smoke/project.glsl": [
+    "up1/gallery/duct-smoke/project.glsl",
+    "872bc15ff0088e8b01f52de789ab863f95e621456b614798d168326637e7c43e"
+  ],
+  "sources/gallery/duct-smoke/prolongate.glsl": [
+    "up1/gallery/duct-smoke/prolongate.glsl",
+    "f5969c0e00f80a293e514af73d426d3dc623815ff0e165ead66be7e29f93c2f4"
+  ],
+  "sources/gallery/duct-smoke/residual.glsl": [
+    "up1/gallery/duct-smoke/residual.glsl",
+    "e59a613077ce8d976a3a03d4fb3ee5b7a260bb9d01cb26ef9659e8e8ba2f04e3"
+  ],
+  "sources/gallery/duct-smoke/restrict.glsl": [
+    "up1/gallery/duct-smoke/restrict.glsl",
+    "c02217afa4f16d219558b8bceeaec32a18c1c1256608d8a39f5f4fc47eb65178"
+  ],
+  "sources/gallery/duct-smoke/smooth.glsl": [
+    "up1/gallery/duct-smoke/smooth.glsl",
+    "f576f3083b8a290633827ab3f06336b856ea8c076c3f170157ae113ad5588355"
+  ],
+  "sources/gallery/grass-contact/buffer-a.glsl": [
+    "up1/gallery/grass-contact/buffer-a.glsl",
+    "cd09fc0465929b367587316e18bae9a9926dd6ff753853e0d755323557d5cc8b"
+  ],
+  "sources/gallery/grass-contact/image.glsl": [
+    "up1/gallery/grass-contact/image.glsl",
+    "26b07037065a404124e16264c95a5b080f7d4bdb3a513800b46c76115be022a0"
+  ],
+  "sources/gallery/jfa-2d-slice/buffer-a.glsl": [
+    "up1/gallery/jfa-2d-slice/buffer-a.glsl",
+    "f901929612f050b1563956c480b436aef89c494ff2450054c310df6b362245de"
+  ],
+  "sources/gallery/jfa-2d-slice/image.glsl": [
+    "up1/gallery/jfa-2d-slice/image.glsl",
+    "04e28a1d53ff40a859f9c1a207b2686349315d4a0304f6333ad7f747f35ccfc0"
+  ],
+  "sources/gallery/kelp-passage.glsl": [
+    "up1/gallery/kelp-passage.glsl",
+    "5e0298938c253128d5169fae84593c66f9903c4a69e3a5f5d1377b4c13bde644"
+  ],
+  "sources/gallery/lensed-disk.glsl": [
+    "up1/gallery/lensed-disk.glsl",
+    "4c64e20b0007a1e477d94af2d348cfef274b01953df0c432726c1bfa1102094e"
+  ],
+  "sources/gallery/meadow-wind.glsl": [
+    "up1/gallery/meadow-wind.glsl",
+    "dcf79f19ed968f7644e8a0b343c30a28a694b9f3c9a02c8e857ecba3823276ee"
+  ],
+  "sources/gallery/mesh-sdf-baker.glsl": [
+    "up1/gallery/mesh-sdf-baker.glsl",
+    "d98beaf5be1195c44c8b90b8eb125dfd152a8e7880b125b37c67b642af33e103"
+  ],
+  "sources/gallery/mesh-sdf-volume/buffer-a.glsl": [
+    "up1/gallery/mesh-sdf-volume/buffer-a.glsl",
+    "6886485ff0ce12a7ad3dee25424f974f770758ea70800957cadb0a87d3a4b360"
+  ],
+  "sources/gallery/mesh-sdf-volume/image.glsl": [
+    "up1/gallery/mesh-sdf-volume/image.glsl",
+    "6c2dc461c3433abb5044f12ed3f71c163232becb60ce06734c77051b5e1cda61"
+  ],
+  "sources/gallery/morpho.glsl": [
+    "up1/gallery/morpho.glsl",
+    "86ee582877db3a9e00ab20681a29370c09a5ffe73ee0e10fdac7a4319cc6f5ff"
+  ],
+  "sources/gallery/noise-progression.glsl": [
+    "up1/gallery/noise-progression.glsl",
+    "3e48aa985a8c55a1563616a9ed33c391b1e5045112104906e83f271bdd4094d8"
+  ],
+  "sources/gallery/noise-terrain-map.glsl": [
+    "up1/gallery/noise-terrain-map.glsl",
+    "6f4bcf333792554aa39da48d7fffc51eda0a4d9ae31399e89bdb9436a3f15286"
+  ],
+  "sources/gallery/ocean.glsl": [
+    "up1/gallery/ocean.glsl",
+    "58519539165427683d2183dc671fca93c594a9e82b2f7477c077a82304659329"
+  ],
+  "sources/gallery/patinated-brass.glsl": [
+    "up1/gallery/patinated-brass.glsl",
+    "e321e73383c95bff0d2bfe21ae28c536548565e8c0aef32175c1297b92725131"
+  ],
+  "sources/gallery/pattern-swatches.glsl": [
+    "up1/gallery/pattern-swatches.glsl",
+    "99c91376776aa2e43d3e266ec6e80706fc3258508b989c970a9d53bb44c8d655"
+  ],
+  "sources/gallery/pigment-chamber.glsl": [
+    "up1/gallery/pigment-chamber.glsl",
+    "ae5b7c3f1a85fdf563807d98856cd3a9ea2b072c1590b64d6a2d9363cfc59dc9"
+  ],
+  "sources/gallery/procedural-city.glsl": [
+    "up1/gallery/procedural-city.glsl",
+    "2482cc1feb8c8bf2ddd466beece1def15e7c06c7731861052a906e356360a673"
+  ],
+  "sources/gallery/raymarch-sdf.glsl": [
+    "up1/gallery/raymarch-sdf.glsl",
+    "a4c5f559fb7562767cbdd8f673b832bb62f61e2f97cf9668fed488ea2ad0d491"
+  ],
+  "sources/gallery/reaction-diffusion/buffer-a.glsl": [
+    "up1/gallery/reaction-diffusion/buffer-a.glsl",
+    "294b4e681c831ff226f927c1d52f2574b1c21fc07fffbb0b962ea3a704c1a320"
+  ],
+  "sources/gallery/reaction-diffusion/image.glsl": [
+    "up1/gallery/reaction-diffusion/image.glsl",
+    "f79441b90086b4a6ab3f46c788e4a5b1eb381b781ce3d3d82e27843d03ad1c97"
+  ],
+  "sources/gallery/ribbed-wreck.glsl": [
+    "up1/gallery/ribbed-wreck.glsl",
+    "32a355876a78dd6918bc835a69134b0f747c85415fb16bb70f53e1d51580a66e"
+  ],
+  "sources/gallery/room-radiosity/buffer-a.glsl": [
+    "up1/gallery/room-radiosity/buffer-a.glsl",
+    "0192751b0b8f892632dc017ef7e2cc93d6c84ff65f88a9988ffa41cd073e7201"
+  ],
+  "sources/gallery/room-radiosity/image.glsl": [
+    "up1/gallery/room-radiosity/image.glsl",
+    "69c695e47e92112fdadba20997ce0dc7630a39916f460a36d6963605495d0d01"
+  ],
+  "sources/gallery/salt-marsh.glsl": [
+    "up1/gallery/salt-marsh.glsl",
+    "c35a6afaa6269ab4e216a166cb4cbb614a8ca3b58bfc46b04d7eb78e59359714"
+  ],
+  "sources/gallery/sdf-2d-poster.glsl": [
+    "up1/gallery/sdf-2d-poster.glsl",
+    "932eacdb3a0699bc7feab83a12da035b9285cf6a0d0872c8c1f21e6d36568f8b"
+  ],
+  "sources/gallery/seed-head-splats.glsl": [
+    "up1/gallery/seed-head-splats.glsl",
+    "8a3dc6c83f30660dc686c141d4d0232ea4f38f1c7f7458ea3864e60a9e699cec"
+  ],
+  "sources/gallery/sparse-fog-transport.glsl": [
+    "up1/gallery/sparse-fog-transport.glsl",
+    "b958cede683d09747b3bde4da3ef65f81427069103aee7e532b9c16f3ca73317"
+  ],
+  "sources/gallery/sparse-volume-grid/buffer-a.glsl": [
+    "up1/gallery/sparse-volume-grid/buffer-a.glsl",
+    "526402e1caa132117a94273611cbe15ed51f8ddadbe494ac55c601aaa5034ac5"
+  ],
+  "sources/gallery/sparse-volume-grid/image.glsl": [
+    "up1/gallery/sparse-volume-grid/image.glsl",
+    "118c2f145a30a80da50c817a4dfbb24939bbe8100eaf9f29d82cf0f97154a446"
+  ],
+  "sources/gallery/sponge-shelf.glsl": [
+    "up1/gallery/sponge-shelf.glsl",
+    "7f57a193e33280503dc04b08d40e0af7b223a851490044b9c91534541ee7f22e"
+  ],
+  "sources/gallery/streamline-press.glsl": [
+    "up1/gallery/streamline-press.glsl",
+    "65ef38dad1da9fde4986b1c5874e2c18271d54361efba65cb21c3349432954b2"
+  ],
+  "sources/gallery/temporal-slate-reed/buffer-a.glsl": [
+    "up1/gallery/temporal-slate-reed/buffer-a.glsl",
+    "13fe92eea0b9732aac93a51081de1e0c423a4213a74458b6a12784bc04625238"
+  ],
+  "sources/gallery/temporal-slate-reed/buffer-b.glsl": [
+    "up1/gallery/temporal-slate-reed/buffer-b.glsl",
+    "97d4c5781eacab88d8bb63c9f67bb252dfc67de5f40ef5b9c7078533fdefe615"
+  ],
+  "sources/gallery/temporal-slate-reed/buffer-c.glsl": [
+    "up1/gallery/temporal-slate-reed/buffer-c.glsl",
+    "195af3216cf29c55e9914acf920b7dbd6f54b244d18d27e71f3463855f4e1fc2"
+  ],
+  "sources/gallery/temporal-slate-reed/image.glsl": [
+    "up1/gallery/temporal-slate-reed/image.glsl",
+    "5fb1a9f4b9f28ab1c7be3fdb2caa222c6aedd97a42c6f4205a7929ffff4b3110"
+  ],
+  "sources/gallery/terrain.glsl": [
+    "up1/gallery/terrain.glsl",
+    "98f29bb2af2add8df13542e741806743b0fc68c0984d464290a993aad476b77c"
+  ],
+  "sources/gallery/tidal-inlet/diag.glsl": [
+    "up1/gallery/tidal-inlet/diag.glsl",
+    "95f6013b956116bbe2abee0c144cbeb832f5b5e258c811335c94ec6df8236560"
+  ],
+  "sources/gallery/tidal-inlet/flux.glsl": [
+    "up1/gallery/tidal-inlet/flux.glsl",
+    "fc5c9e7461afa777eb472e4e9d774d408d04360c271200a8a1c5516a1b028d8a"
+  ],
+  "sources/gallery/tidal-inlet/image.glsl": [
+    "up1/gallery/tidal-inlet/image.glsl",
+    "561938fff73f0fe27e45a145ff42a442ac071d077748e3545e375ea9689466f6"
+  ],
+  "sources/gallery/tidal-inlet/state.glsl": [
+    "up1/gallery/tidal-inlet/state.glsl",
+    "36748dac088c40248d469c1932e0c5a45ece69f5bef5007b6d139ee00646d081"
+  ],
+  "sources/gallery/tide-observatory.glsl": [
+    "up1/gallery/tide-observatory.glsl",
+    "ecaa2290b0cb19ec882bf6c5bc857bd03ab780ecb865016ce7b08a24b89233e8"
+  ],
+  "sources/gallery/volumetric-clouds.glsl": [
+    "up1/gallery/volumetric-clouds.glsl",
+    "d7fab2e158b111b1b3255bb69d3c2cbf98c7b6e6b98fe18844daa398c84e4b5e"
+  ],
+  "sources/gallery/woodland-edge.glsl": [
+    "up1/gallery/woodland-edge.glsl",
+    "b7b3febb676447f4566eac909570d682059ccbed2e454db04967f188da84ba0d"
+  ],
+  "sources/multipass/alpine-cache/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/alpine-cache/buffer-a.glsl",
+    "d4318c6c8f07ffadd1b675f7ca5b090b3b18090cf50de2a85925514db588a701"
+  ],
+  "sources/multipass/alpine-cache/domain.glsl": [
+    "up1/skills/shader-art-coding/multipass/alpine-cache/domain.glsl",
+    "4f2fdba43dc6ab030fff4d5ca5b8eeb71e86d41162088ff14725c62b0348cbae"
+  ],
+  "sources/multipass/alpine-cache/lookup.glsl": [
+    "up1/skills/shader-art-coding/multipass/alpine-cache/lookup.glsl",
+    "e69a5991a35188af58d8c6861806bf18b7bd0093f655f474a6bf565b3ae27ae4"
+  ],
+  "sources/multipass/curled-leaf/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/curled-leaf/buffer-a.glsl",
+    "c91e99f5d08bc82ca50e6ef19f90f93fe37f3f55e783b6dafa369903fe8da7e4"
+  ],
+  "sources/multipass/curled-leaf/transport.glsl": [
+    "up1/skills/shader-art-coding/multipass/curled-leaf/transport.glsl",
+    "e4b1aca5eb0629f310a1031fd5d37277b0cf721937bace22d69c5cbe4f659260"
+  ],
+  "sources/multipass/duct-smoke/advect-dye.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/advect-dye.glsl",
+    "6edc13e257ceca3870765bdceedaada6afe4a4a02b5e7bc582bafc279c9693e0"
+  ],
+  "sources/multipass/duct-smoke/advect-vel.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/advect-vel.glsl",
+    "a59d889631f0b491a0f09c6f02b036e4eaae0d6147f4a362af454a3eadb47b2d"
+  ],
+  "sources/multipass/duct-smoke/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/common.glsl",
+    "ca173bb68fa76b2e3d63b29f91e8205e0d85a65feb9dc88e431cfa173f561c1a"
+  ],
+  "sources/multipass/duct-smoke/divergence.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/divergence.glsl",
+    "dc4aa54121bc35afb0bf56eaefdc5cbdaa9ae5424a81b9d52fbba16f24075944"
+  ],
+  "sources/multipass/duct-smoke/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/image.glsl",
+    "8726ead81f168ad754c2e83e9fa749655513df4a87851bcc1485e72edca50792"
+  ],
+  "sources/multipass/duct-smoke/mask.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/mask.glsl",
+    "da98f6cf855c6bec1f828475681ae40561c6919e45409d247131657726075f9c"
+  ],
+  "sources/multipass/duct-smoke/mg-coarsen.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/mg-coarsen.glsl",
+    "23407527e7cac7643e42852f93121d477e227290139cb1ee1c515abb1597f8a1"
+  ],
+  "sources/multipass/duct-smoke/project.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/project.glsl",
+    "0ea407dfe6376d568a6e129dadd5c35f384ebbe66847a91f2ada5ae5c3813eae"
+  ],
+  "sources/multipass/duct-smoke/prolongate.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/prolongate.glsl",
+    "aae9f808f7c0d6f160db8fd76bbb9a80024a20a71cf7574295e60e42b1005a90"
+  ],
+  "sources/multipass/duct-smoke/residual.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/residual.glsl",
+    "81ec017edf88573e4d268a067148d1a5089d3d71a7cbfed0ad2d2aabf61872b0"
+  ],
+  "sources/multipass/duct-smoke/restrict.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/restrict.glsl",
+    "3d2380c8bdf43dad834cf61c48a432f24390a1ec3078b2b6f53efe0925ae09cb"
+  ],
+  "sources/multipass/duct-smoke/smooth.glsl": [
+    "up1/skills/shader-art-coding/multipass/duct-smoke/smooth.glsl",
+    "980afe3ecec5a1d625a408bef44f486879415a769a522c294b20a3f7f3c52b9d"
+  ],
+  "sources/multipass/forest-lod/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/forest-lod/common.glsl",
+    "871412e20684a1460c5e6eac0e42d3994842980f49945af453b294282bbaa91d"
+  ],
+  "sources/multipass/grass-contact/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/grass-contact/buffer-a.glsl",
+    "94e1852edc026c756e3c7c21ef3a5d16ca2337d1cc61c4ed2c6c704ddceab122"
+  ],
+  "sources/multipass/grass-contact/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/grass-contact/common.glsl",
+    "9fb7e94eb44809781b28a4ec58660738ef33ca627c79d1d1ced4e4bf43a19967"
+  ],
+  "sources/multipass/grass-contact/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/grass-contact/image.glsl",
+    "c43aacf3d2915b4c2eb0461195b7b2959f3f25c55baee033a9ce4f612024f094"
+  ],
+  "sources/multipass/jfa-2d-slice/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/jfa-2d-slice/buffer-a.glsl",
+    "696555ab0ea3a2dabeb9aa3b82b7d38b754944eff2862a1564c2a671362b96a0"
+  ],
+  "sources/multipass/jfa-2d-slice/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/jfa-2d-slice/common.glsl",
+    "2928f79824905fd2aee631951483d899d1f9cae3e69f50d3fa51a10f4d95c2f6"
+  ],
+  "sources/multipass/jfa-2d-slice/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/jfa-2d-slice/image.glsl",
+    "0a2bf975d241150b1296f3b33885bbe4e50b445da5c64565cae7a6c6278ecb57"
+  ],
+  "sources/multipass/mesh-sdf-baker/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/mesh-sdf-baker/buffer-a.glsl",
+    "4f5b9c47a0f9388ca662e8345dd88a6015e9dc76e2aa3981696bf70426305226"
+  ],
+  "sources/multipass/mesh-sdf-baker/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/mesh-sdf-baker/common.glsl",
+    "c9fcb2505262dde948dd4f61e4109d8b518f74a92ffaa6ddfb6b0362a9d68f03"
+  ],
+  "sources/multipass/mesh-sdf-baker/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/mesh-sdf-baker/image.glsl",
+    "6865d93cfc17e8c66f6016cd11f45dc5219a483a4df0605d4a47ae77b6eaae10"
+  ],
+  "sources/multipass/reaction-diffusion/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/reaction-diffusion/buffer-a.glsl",
+    "b1d052db5ec5a4cf896d4b3e44d2b96a62b2e2d43965b336605805c5722a352b"
+  ],
+  "sources/multipass/reaction-diffusion/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/reaction-diffusion/image.glsl",
+    "878b835668ff425848399bdfafe3ae250b29181bb4f8ed5d6cd18920f4c6ae03"
+  ],
+  "sources/multipass/room-radiosity/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/room-radiosity/buffer-a.glsl",
+    "38eb6a48d0d663a92c8adfafa75df9480afee28f7bd611a670614dc345761d1a"
+  ],
+  "sources/multipass/room-radiosity/transport.glsl": [
+    "up1/skills/shader-art-coding/multipass/room-radiosity/transport.glsl",
+    "ecc499dfeab19d3ad0cb73b995f05611b6b38a40e05592545752825c3aef0865"
+  ],
+  "sources/multipass/sparse-volume-grid/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/sparse-volume-grid/buffer-a.glsl",
+    "6d0e07a49398838e4fa7fcbc25065c0cb91becb46a10ae9e2ea8a923dc538386"
+  ],
+  "sources/multipass/sparse-volume-grid/domain.glsl": [
+    "up1/skills/shader-art-coding/multipass/sparse-volume-grid/domain.glsl",
+    "a235094a7f0e2ec8cf93aa5874cc4dd5801bf953252c29dff036ae102417a1af"
+  ],
+  "sources/multipass/sparse-volume-grid/lookup.glsl": [
+    "up1/skills/shader-art-coding/multipass/sparse-volume-grid/lookup.glsl",
+    "b1f38d3cc9b2cd26ce057030524defaf4eb75cd4d4cf2791957e24c5ed1f67ce"
+  ],
+  "sources/multipass/temporal-slate-reed/buffer-a.glsl": [
+    "up1/skills/shader-art-coding/multipass/temporal-slate-reed/buffer-a.glsl",
+    "996013ac66e2730e2f4efd3fb0dd428ff24808b5f54227c9d3de145ea8d2cef4"
+  ],
+  "sources/multipass/temporal-slate-reed/buffer-b.glsl": [
+    "up1/skills/shader-art-coding/multipass/temporal-slate-reed/buffer-b.glsl",
+    "74362238f07d5e62fda90c414b1262b87f8aa8c0492116aa83dd9077cfffe254"
+  ],
+  "sources/multipass/temporal-slate-reed/buffer-c.glsl": [
+    "up1/skills/shader-art-coding/multipass/temporal-slate-reed/buffer-c.glsl",
+    "42c07cfe18be7a8c4b873c1880c59d743c2f3df0d6010e755d550b22f5b69009"
+  ],
+  "sources/multipass/temporal-slate-reed/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/temporal-slate-reed/common.glsl",
+    "fdc3112fd643552f005bacf826ce4aa9f503394c24b68c0e03540c05a68919c7"
+  ],
+  "sources/multipass/temporal-slate-reed/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/temporal-slate-reed/image.glsl",
+    "1a8b010b04bca52a3065aee0e9f9a10526ac92399e0a6f070c892b56a05592a5"
+  ],
+  "sources/multipass/terrain-lod/sky.frag.glsl": [
+    "up1/skills/shader-art-coding/multipass/terrain-lod/sky.frag.glsl",
+    "fe97821bc1cd6c230b4ffdb1a99f61bdebe8177bfc561178cbc6c762c082d5eb"
+  ],
+  "sources/multipass/terrain-lod/sky.vert.glsl": [
+    "up1/skills/shader-art-coding/multipass/terrain-lod/sky.vert.glsl",
+    "bffed52583fa28b7148844b12cb191d8bae917cc3f57fd92b09067d5c13ad178"
+  ],
+  "sources/multipass/terrain-lod/terrain.frag.glsl": [
+    "up1/skills/shader-art-coding/multipass/terrain-lod/terrain.frag.glsl",
+    "288ecb6a05ad216727866624283e0472930dfb889c81d997c4a1703780af1dad"
+  ],
+  "sources/multipass/terrain-lod/terrain.vert.glsl": [
+    "up1/skills/shader-art-coding/multipass/terrain-lod/terrain.vert.glsl",
+    "759d678192c0c5fad94d22a1f62d7dfd13c26ea3ab5ab9fdf4ff56322158f5f9"
+  ],
+  "sources/multipass/tidal-inlet/common.glsl": [
+    "up1/skills/shader-art-coding/multipass/tidal-inlet/common.glsl",
+    "b535241a3657d8276075c3621daebe81915cf081d94aa15a31f963233097430e"
+  ],
+  "sources/multipass/tidal-inlet/diag.glsl": [
+    "up1/skills/shader-art-coding/multipass/tidal-inlet/diag.glsl",
+    "b11b1acb877cbbfe43954b7f180af748afaa9f71f15ccfecafd1b8e313a337b9"
+  ],
+  "sources/multipass/tidal-inlet/flux.glsl": [
+    "up1/skills/shader-art-coding/multipass/tidal-inlet/flux.glsl",
+    "ac15fbe928f397bf549a5baa27602f5a3d471a502f6caa9da713849f7e911900"
+  ],
+  "sources/multipass/tidal-inlet/image.glsl": [
+    "up1/skills/shader-art-coding/multipass/tidal-inlet/image.glsl",
+    "bb23d8ac0979f537f6e5db51c4878b411fe0a3380ef2c745add6527a8f7ccea6"
+  ],
+  "sources/multipass/tidal-inlet/state.glsl": [
+    "up1/skills/shader-art-coding/multipass/tidal-inlet/state.glsl",
+    "cd8e98fd7684d0f4c3ccaed7dba271d55a9ba0b360e95eeb8a1bd3f2fefb8992"
+  ],
+  "sources/templates/alpine-valley.glsl": [
+    "up1/skills/shader-art-coding/templates/alpine-valley.glsl",
+    "b1b9fd93282499214683fa73c29203f142a308d57e01f3321a8d6aa00f7026ac"
+  ],
+  "sources/templates/banded-agate.glsl": [
+    "up1/skills/shader-art-coding/templates/banded-agate.glsl",
+    "05d84b5ffb1c7cd7ec0a79ff92bae95c0f7a5f1fcc0fb803329f5af0b5373fcd"
+  ],
+  "sources/templates/cloudline-forest.glsl": [
+    "up1/skills/shader-art-coding/templates/cloudline-forest.glsl",
+    "555962a4e755a34e3a5631143b018902f25445f27ba9a3cb081619630aa6905f"
+  ],
+  "sources/templates/coastal-water.glsl": [
+    "up1/skills/shader-art-coding/templates/coastal-water.glsl",
+    "7e291191949e3d508ae4fecef34ddc285f2ada707796de56ad618ee7eeb0afd6"
+  ],
+  "sources/templates/comb-jelly.glsl": [
+    "up1/skills/shader-art-coding/templates/comb-jelly.glsl",
+    "95b51fe4c1e84caaf15557b06b10e14649021a97abf7c9851247ca792a17657e"
+  ],
+  "sources/templates/curled-leaf.glsl": [
+    "up1/skills/shader-art-coding/templates/curled-leaf.glsl",
+    "9c52df87f35cb2cb532c777d18cddede9630211ff8ade3fbb330eff64ae5c73d"
+  ],
+  "sources/templates/kelp-passage.glsl": [
+    "up1/skills/shader-art-coding/templates/kelp-passage.glsl",
+    "8e137036baab2279febb04263a1a7811a050bd2a7d5ce900b6a974cf5f8f43c3"
+  ],
+  "sources/templates/lensed-disk.glsl": [
+    "up1/skills/shader-art-coding/templates/lensed-disk.glsl",
+    "1c9edcad6a39f1b49d7e6e2e243878efc390a625f538b6b1579515587b5c9206"
+  ],
+  "sources/templates/meadow-wind.glsl": [
+    "up1/skills/shader-art-coding/templates/meadow-wind.glsl",
+    "89c59777628a2f237f1c3bbe14cb45e9f59ddf8f70dac427e257000842b9c372"
+  ],
+  "sources/templates/mesh-sdf-baker.glsl": [
+    "up1/skills/shader-art-coding/templates/mesh-sdf-baker.glsl",
+    "c4c120e3bc7116e286f56a68bfb2eeeee21da5d7a029de76602b06027ba9a061"
+  ],
+  "sources/templates/morpho.glsl": [
+    "up1/skills/shader-art-coding/templates/morpho.glsl",
+    "19cc06637709f23b9fc8af7e0976161e0ecc3de2ea4eb5edadb2ea74a8ae04cd"
+  ],
+  "sources/templates/noise-progression.glsl": [
+    "up1/skills/shader-art-coding/templates/noise-progression.glsl",
+    "db380ff85b70ac3ef762cea435712d27820ef60e6c31ae7301b4c10e8a22d1bf"
+  ],
+  "sources/templates/noise-terrain-map.glsl": [
+    "up1/skills/shader-art-coding/templates/noise-terrain-map.glsl",
+    "71b6ea2f0f3519e2a5c6dfc12f672349d015ff890961f155c313efd69f133578"
+  ],
+  "sources/templates/ocean.glsl": [
+    "up1/skills/shader-art-coding/templates/ocean.glsl",
+    "a7af0307c7be58a4e1a11ac88b191f1890cf438bd7cf77b7788a25b18f3b109b"
+  ],
+  "sources/templates/patinated-brass.glsl": [
+    "up1/skills/shader-art-coding/templates/patinated-brass.glsl",
+    "29812943b19153bf759393d285a3c7a980a986c7510fda95ec8c40164471ecb5"
+  ],
+  "sources/templates/pattern-swatches.glsl": [
+    "up1/skills/shader-art-coding/templates/pattern-swatches.glsl",
+    "34e4808cc780d1d615d4d3a183131e4f6c19a4f0b4c036f6610900ea8b734f8c"
+  ],
+  "sources/templates/pigment-chamber.glsl": [
+    "up1/skills/shader-art-coding/templates/pigment-chamber.glsl",
+    "409dca60e58e44393ec21ddbc34c1dc8429b8f901fe0ebdab916f95ceca97ddb"
+  ],
+  "sources/templates/procedural-city.glsl": [
+    "up1/skills/shader-art-coding/templates/procedural-city.glsl",
+    "1ec7d132345cf03e0f8d1f55e39ed9b4239af1912dbc186259b873f398415c39"
+  ],
+  "sources/templates/raymarch-sdf.glsl": [
+    "up1/skills/shader-art-coding/templates/raymarch-sdf.glsl",
+    "2d83f9f95b7afed09c47e34aee10e17728a3a36d96d15f20afa5a4dd20832928"
+  ],
+  "sources/templates/ribbed-wreck.glsl": [
+    "up1/skills/shader-art-coding/templates/ribbed-wreck.glsl",
+    "6c6dd58600488c1fbac5458c70dd8faadd0fe7705a27fc2bad70dce7ef7270a0"
+  ],
+  "sources/templates/salt-marsh.glsl": [
+    "up1/skills/shader-art-coding/templates/salt-marsh.glsl",
+    "06b8c1ab32960bcdfd44c5d3d70281960822d98bc7eddf986cbd7fd73911f558"
+  ],
+  "sources/templates/sdf-2d-poster.glsl": [
+    "up1/skills/shader-art-coding/templates/sdf-2d-poster.glsl",
+    "fe068464ee9b3e0bd5e63936f65ef12d68b1ce8fb1c2738985f396873cc4fe69"
+  ],
+  "sources/templates/seed-head-splats.glsl": [
+    "up1/skills/shader-art-coding/templates/seed-head-splats.glsl",
+    "ec583e822c540c94301a1a2aaddea0c07702e1f15853df39e14ea42adea03d48"
+  ],
+  "sources/templates/sparse-fog-transport.glsl": [
+    "up1/skills/shader-art-coding/templates/sparse-fog-transport.glsl",
+    "3a43cb926087a2719fe66936fd152418c95c2fefbecc38538420939665a2069e"
+  ],
+  "sources/templates/sponge-shelf.glsl": [
+    "up1/skills/shader-art-coding/templates/sponge-shelf.glsl",
+    "c7296357467c7c09f0be9095a1cec5ae0179d7de0adf3f527dd657636e0d8506"
+  ],
+  "sources/templates/streamline-press.glsl": [
+    "up1/skills/shader-art-coding/templates/streamline-press.glsl",
+    "8cefd5a7dfe5bbc548dc8a23783c168742ae40e50a843ca5da16bd3a5573fcce"
+  ],
+  "sources/templates/terrain.glsl": [
+    "up1/skills/shader-art-coding/templates/terrain.glsl",
+    "7f8ea7b6473cc719da1f60fd92ff3dd866e55d5f3742b26f074ead2c22fd130a"
+  ],
+  "sources/templates/tide-observatory.glsl": [
+    "up1/skills/shader-art-coding/templates/tide-observatory.glsl",
+    "969cebe5f00ebf30a54cc4e0c28880edc2549dc82a5ecf8f0f6489188f9eaa29"
+  ],
+  "sources/templates/volumetric-clouds.glsl": [
+    "up1/skills/shader-art-coding/templates/volumetric-clouds.glsl",
+    "4c0534180f85cea4093c7a63c5042b1a6a07c9fb2ad9584557a1ac4e5d54e4ac"
+  ],
+  "sources/templates/woodland-edge.glsl": [
+    "up1/skills/shader-art-coding/templates/woodland-edge.glsl",
+    "35fcf75f8dd03fb9bbca19886ad0fcf3da6fe9f27e8c07d2d76f06221bd3827f"
+  ],
+  "sources/video/aurora.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/aurora.glsl",
+    "83740140e6ed8279ed1f54e2e192dbd6c1411d08fbef84a086323f395b34b9e6"
+  ],
+  "sources/video/aurora.state.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/aurora.state.glsl",
+    "e60e3a01e7ebffa5b97dfe55f078a1f6ae259d7be19c4a3c71d55cafe12d779a"
+  ],
+  "sources/video/autumn-tree.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/autumn-tree.glsl",
+    "4026e0e407d46d13a45f65e6242e305102fac1d379605fa9c39244c473530f0a"
+  ],
+  "sources/video/autumn-tree.state.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/autumn-tree.state.glsl",
+    "6d345a9b73a29cdd133f1a1dea4f26223f3c5d99575288b7070c52c88e955e42"
+  ],
+  "sources/video/coast-styles.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/coast-styles.glsl",
+    "1f8407e1b2715706bc2a91896d9e9de176bb284e1fe396b5c31a723a65eb017b"
+  ],
+  "sources/video/common.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/common.glsl",
+    "98b17a32112d13b9dadaf4c4a94ca5b473e6769a81330e6db97dcc04d4cae09d"
+  ],
+  "sources/video/composite.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/composite.glsl",
+    "0fe74dcb0a91a46ee1f81955b8e3c2b252d69a850a35d0460c57a1d1bafc23de"
+  ],
+  "sources/video/flooded-square.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/flooded-square.glsl",
+    "f4850bb38c833fabe38c0912ea3188b5d069bfa4a67764652e95d545cf3e9ecd"
+  ],
+  "sources/video/flooded-square.state.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/flooded-square.state.glsl",
+    "5bf9d69f57958096be62fb068d9554a0e6d24e71ca80a1ef502a8e7efe6b2926"
+  ],
+  "sources/video/ringed-planet.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/ringed-planet.glsl",
+    "ac4a4ab0a50e97728c8ac1ae42c2204a7abafa7606d56c874c2b0ec4d45f637d"
+  ],
+  "sources/video/ringed-planet.state.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/ringed-planet.state.glsl",
+    "fb8b323bbfcda29654c8ba864c845f634ba8ef2d091364f9c735c30ef7805b73"
+  ],
+  "sources/video/soap-bubble.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/soap-bubble.glsl",
+    "2e405f1a2b34c3fc716feee959af158e35cbc86e5811b4ec787cfd4500e7c9f1"
+  ],
+  "sources/video/soap-bubble.state.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/soap-bubble.state.glsl",
+    "7ad6b1a819eafb4847bfd7ebd74579225d949c53fe3deec27746344cfd6ab1fb"
+  ],
+  "sources/video/statepass.glsl": [
+    "up0/skills/shader-video-editing/assets/studio/shaders/statepass.glsl",
+    "633f8eb96d8c4c312d7ac3baac00c7b8142577546481067cf835a15f00089262"
+  ]
+}

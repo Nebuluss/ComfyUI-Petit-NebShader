@@ -508,4 +508,3 @@ float r2Dither(vec2 pixel) {
     float v = fract(dot(pixel, vec2(0.7548776662, 0.5698402910)));
     return v < 0.5 ? 2.0 * v : 2.0 - 2.0 * v;
 }
-

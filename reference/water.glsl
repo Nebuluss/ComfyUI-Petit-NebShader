@@ -106,4 +106,3 @@ vec2 shorelineWaveMask(float shoreDist, float waterDepth, float time, float wave
     float foam = clamp(shoreBand * (0.45 * shallow + 0.55 * crest * keep * exp(-dist / (1.4 * wl))), 0.0, 1.0);
     return vec2(ripple, foam);
 }
-

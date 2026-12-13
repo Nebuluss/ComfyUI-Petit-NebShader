@@ -358,4 +358,3 @@ float sampleSdfAtlas(sampler2D atlas, vec3 p, vec3 bMin, vec3 bMax, vec3 gridDim
     float dBox = mix(d0, d1, fz);
     return (outDist > 0.0) ? length(vec2(outDist, max(dBox, 0.0))) : dBox;
 }
-

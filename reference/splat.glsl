@@ -153,4 +153,3 @@ void splatFrontToBackStep(inout vec3 accumCol, inout float transmittance, vec3 r
     accumCol += transmittance * a * radiance;
     transmittance *= (1.0 - a);
 }
-

@@ -85,4 +85,3 @@ vec3 domBend(vec3 p, float k) {
     vec2 xy = rot2(k * p.x) * p.xy;
     return vec3(xy, p.z);
 }
-

@@ -47,4 +47,3 @@ vec3 ditherTPDF(vec2 fragCoord, int frame) {
     vec2 r = hash22(vec2(floor(fragCoord) + 7919.0 * float(frame % 1024)));
     return vec3((r.x + r.y - 1.0) / 255.0);
 }
-

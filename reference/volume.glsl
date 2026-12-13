@@ -249,4 +249,3 @@ void brickDdaStep(inout ivec3 brick, ivec3 stepDir, inout vec3 tNext, vec3 tDelt
 bool brickInBounds(ivec3 brick, ivec3 brickDims) {
     return all(greaterThanEqual(brick, ivec3(0))) && all(lessThan(brick, brickDims));
 }
-

@@ -109,4 +109,3 @@ vec3 shThinLeafTransfer(vec3 frontTransfer, vec3 backTransfer, bool isFront, flo
     vec3 raw = isFront ? frontTransfer : backTransfer;
     return max(raw, vec3(minValue));
 }
-

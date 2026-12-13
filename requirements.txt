@@ -1,4 +1,6 @@
 av
 numpy
 opencv-python
+glfw>=2.6
+PyOpenGL>=3.1.7
 

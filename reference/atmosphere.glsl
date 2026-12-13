@@ -97,4 +97,3 @@ float lunarDiskLight(vec2 xy, vec3 lightDirection) {
     vec3 normal = vec3(xy, sqrt(max(1.0-r2, 0.0)));
     return max(dot(normal, lightDirection), 0.0);
 }
-

@@ -4,6 +4,7 @@ import contextlib, hashlib
 import cv2, numpy as np, torch
 import comfy.model_management as mm
 from . import local_llm
+from . import catalog
 
 ROOT = Path(__file__).parent
 LIB = ROOT / "library"
@@ -13,7 +14,7 @@ TEXT = ("STRING", {"multiline": True, "default": ""})
 AMOUNT = ("FLOAT", {"min": 0.0, "max": 1.0, "step": 0.01, "default": 1.0})
 LOCAL = "http://127.0.0.1:9932"
 SYSTEM = """You are a GLSL shader engineer for video grading. Return ONLY the body of a GLSL 450 function returning vec3 linear range 0..1. No markdown, signature, function declarations, uniforms, loops, macros or comments. End with return vec3expression;.
-Available inputs: vec3 src (current RGB), vec2 uv (normalized top left origin), vec2 size in pixels, float t in seconds, float mask (coverage). Available functions: vec3 sampleAt(vec2 uv) samples original frame; float maskAt(vec2 uv); float noise2(vec2 uv) 0..1; float luma(vec3 c). Built-in GLSL math only. The host applies mask and strength after the function. Do not mix with mask yourself. NEVER select by color or hardcode the position of a subject. SAM already isolates the moving subject. Apply effect across all pixels. Avoid reserved names, reversed smoothstep, division by zero. No references to functions in snippets unless expanded inline. Keep under 35 lines. Use stable spatial noise. Write a visible effect, preserve detail."""
+Available inputs: vec3 src (current RGB), vec2 uv (normalized top left origin), vec2 size in pixels, float t in seconds, float mask (coverage). Available functions: vec3 sampleAt(vec2 uv) samples original frame; float maskAt(vec2 uv); float noise2(vec2 uv) 0..1; float luma(vec3 c). Built-in GLSL math only. The host applies mask and strength after the function. Do not mix with mask yourself. NEVER select by color or hardcode the position of a subject. SAM already isolates the moving subject. Apply effect across all pixels. Avoid reserved names, reversed smoothstep, division by zero. Calls to the listed library functions are allowed and automatically linked. Never paste their definitions. Keep under 35 lines. Use stable spatial noise. Write a visible effect, preserve detail."""
 
 
 def check(body):
@@ -43,6 +44,7 @@ float nebHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);retu
 float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(nebHash(i),nebHash(i+vec2(1,0)),f.x),mix(nebHash(i+vec2(0,1)),nebHash(i+1.),f.x),f.y);}
 vec3 sampleAt(vec2 p){vec2 a=vec2(SCALE,1.);vec2 d=.5/HOOKED_size;return HOOKED_tex(clamp(p*a,d,a-d)).rgb;}
 """.replace("SCALE", scale)
+    code += "\n" + catalog.bundle("\n".join(check(b) for b,_,_ in layers)) + "\n"
     calls = ""
     slot = 0
     for i, (body, strength, m) in enumerate(layers):
@@ -220,7 +222,7 @@ def session(config):
             proc.wait(timeout=20)
 
 
-def ask_remote(api, prompt, images=(), seed=0):
+def ask_remote(api, prompt, images=(), seed=0,system=SYSTEM):
     url, model, key = api
     content = [{"type": "text", "text": prompt}] + [
         {"type": "image_url", "image_url": {"url": "data:image/png;base64," + im}}
@@ -229,7 +231,7 @@ def ask_remote(api, prompt, images=(), seed=0):
     payload = dict(
         model=model,
         messages=[
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": content},
         ],
         max_tokens=1800,
@@ -275,32 +277,6 @@ def ask(api, prompt, images=(), seed=0):
     return msg.strip()
 
 
-def references(prompt):
-    terms = set(re.findall(r"[a-z]{4,}", prompt.lower()))
-    for pat, extra in [
-        ("métal|miroir|reflet", "shading reflection fresnel"),
-        ("eau|liquide", "water noise"),
-        ("couleur|teinte", "color"),
-        ("néon|lumière", "glow post"),
-        ("bruit|fumée", "noise"),
-    ]:
-        if re.search(pat, prompt.lower()):
-            terms.update(extra.split())
-    hits = []
-    for f in (ROOT / "reference").glob("*.glsl"):
-        for snippet in f.read_text(encoding="utf-8").split("\n\n"):
-            if len(snippet) > 1300 or "return " not in snippet:
-                continue
-            score = sum(1 for t in terms if t in snippet.lower()) + 2 * (
-                f.stem in terms
-            )
-            if score:
-                hits.append((score, f.name, snippet))
-    return "\n".join(
-        f"// {name}\n{part}" for _, name, part in sorted(hits, reverse=True)[:4]
-    )[:2600]
-
-
 class Director(Node):
     RETURN_TYPES = ("NEB_BRIEF", "STRING")
 
@@ -311,17 +287,24 @@ class Director(Node):
                 "description": TEXT,
                 "frames": ("INT", {"default": 1, "min": 0, "max": 4}),
             },
-            "optional": {"images": ("IMAGE",), "previous": STRING},
+            "optional": {"images": ("IMAGE",), "previous": STRING, "preset":("NEB_PRESET",),"functions": STRING},
         }
 
-    def run(self, description, frames, images=None, previous=""):
-        refs = references(description)
+    def run(self, description, frames, images=None, previous="", preset=None, functions=""):
+        refs = functions.strip() or catalog.context(description)
+        base=""
+        if preset:
+            title=preset['name']
+            src=catalog.read(catalog.paths(title)[0])
+            if catalog.TITLES[title][0]=="style":
+                src=catalog.style_source(src,catalog.TITLES[title][1])
+            base="Selected preset: "+title+". src already contains this render. Modify its appearance with a post-process body only. Do not copy its declarations.\n"+src[-2200:]+"\n"
         prompt = (
-            "Request: "
+            base+"Request: "
             + description[:4000]
             + "\n"
             + ("Revise this current body:\n" + previous[:9000] if previous else "")
-            + "\nReference only, not imported:\n"
+            + ("\nExplicit library functions, automatically linked with dependencies:\n" if functions.strip() else "\nAutomatic library functions, linked when called:\n")
             + refs
         )
         imgs = []

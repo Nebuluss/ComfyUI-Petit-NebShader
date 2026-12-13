@@ -17,4 +17,3 @@ vec2 nullOrbitStep(vec2 state, float angle) {
     vec2 d = nullOrbitRate(state + angle * c);
     return state + (angle / 6.0) * (a + 2.0 * b + 2.0 * c + d);
 }
-

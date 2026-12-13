@@ -1,0 +1,609 @@
+{
+  "id": "1fdcc7cb-71fe-544f-a5e2-dd77013b2632",
+  "revision": 0,
+  "last_node_id": 12,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        20,
+        460
+      ],
+      "size": [
+        310,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1,
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "Neb_disc.mp4",
+        "video"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "NebShaderProxy",
+      "pos": [
+        390,
+        460
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tracking_frames",
+          "type": "IMAGE",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderProxy"
+      },
+      "widgets_values": [
+        640
+      ]
+    },
+    {
+      "id": 3,
+      "type": "NebV3Gallery",
+      "pos": [
+        20,
+        50
+      ],
+      "size": [
+        335,
+        295
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "preset",
+          "type": "NEB_PRESET",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "source",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebV3Gallery"
+      },
+      "widgets_values": [
+        "Style / Anime cel",
+        1,
+        "Mix",
+        1,
+        0,
+        8
+      ]
+    },
+    {
+      "id": 4,
+      "type": "NebV3Tune",
+      "pos": [
+        400,
+        50
+      ],
+      "size": [
+        315,
+        255
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset",
+          "type": "NEB_PRESET",
+          "link": 2
+        },
+        {
+          "name": "llm",
+          "type": "NEB_LLM",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preset",
+          "type": "NEB_PRESET",
+          "links": [
+            5,
+            9
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "settings",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebV3Tune"
+      },
+      "widgets_values": [
+        "",
+        "{}"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        790,
+        -220
+      ],
+      "size": [
+        330,
+        180
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "NebShaderEditor",
+      "pos": [
+        390,
+        660
+      ],
+      "size": [
+        345,
+        180
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "incoming",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            7,
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderEditor"
+      },
+      "widgets_values": [
+        "return mix(src, vec3(0.3 + 0.5 * fbm(uv * 5.0, 4)), 0.35);"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "NebV3Functions",
+      "pos": [
+        390,
+        950
+      ],
+      "size": [
+        340,
+        130
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "source_with_dependencies",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "signatures",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebV3Functions"
+      },
+      "widgets_values": [
+        "fbm",
+        ""
+      ]
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        790,
+        950
+      ],
+      "size": [
+        530,
+        360
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "NebV3Preview",
+      "pos": [
+        790,
+        55
+      ],
+      "size": [
+        330,
+        260
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset",
+          "type": "NEB_PRESET",
+          "link": 5
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "finish",
+          "type": "STRING",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebV3Preview"
+      },
+      "widgets_values": [
+        23.976,
+        3,
+        6,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 10,
+      "type": "PreviewImage",
+      "pos": [
+        1190,
+        55
+      ],
+      "size": [
+        490,
+        370
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "NebV3Export",
+      "pos": [
+        790,
+        485
+      ],
+      "size": [
+        355,
+        310
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset",
+          "type": "NEB_PRESET",
+          "link": 9
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 10
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "finish",
+          "type": "STRING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            12
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebV3Export"
+      },
+      "widgets_values": [
+        18,
+        "NebShader/V3_Functions"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "PreviewAny",
+      "pos": [
+        1190,
+        485
+      ],
+      "size": [
+        490,
+        180
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "NEB_PRESET"
+    ],
+    [
+      3,
+      4,
+      1,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      4,
+      0,
+      9,
+      0,
+      "NEB_PRESET"
+    ],
+    [
+      6,
+      2,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      6,
+      0,
+      9,
+      3,
+      "STRING"
+    ],
+    [
+      8,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      4,
+      0,
+      11,
+      0,
+      "NEB_PRESET"
+    ],
+    [
+      10,
+      1,
+      0,
+      11,
+      1,
+      "VIDEO"
+    ],
+    [
+      11,
+      6,
+      0,
+      11,
+      3,
+      "STRING"
+    ],
+    [
+      12,
+      11,
+      1,
+      12,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

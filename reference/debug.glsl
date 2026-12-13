@@ -28,4 +28,3 @@ vec3 debugHeat(float t) {
     t = clamp(t, 0.0, 1.0);
     return clamp(vec3(1.5 * t, 1.6 * t * t * t - 0.1, 0.9 * sin(PI * t) + 0.2 * t * t), 0.0, 1.0);
 }
-

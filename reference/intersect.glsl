@@ -51,4 +51,3 @@ vec2 iEllipsoid(vec3 ro, vec3 rd, vec3 radii) {
     if (t.x == -1.0 && t.y == -1.0) return vec2(-1.0);
     return t / speed;
 }
-

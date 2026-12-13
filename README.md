@@ -1,5 +1,22 @@
 # Petit NebShader
 
+## V3 gallery
+
+Open [Gallery](example_workflows/Neb%20V3%20-%20Gallery.json) and click **Browse gallery** on Neb V3 • Gallery. Select a thumbnail to change the workflow. No model is required. [Guide en français](GUIDE-V3.md)
+
+![Gallery in ComfyUI](example_workflows/gallery-v3.png)
+
+| Workflow | What to try |
+| --- | --- |
+| [Gallery](example_workflows/Neb%20V3%20-%20Gallery.json) | 11 video styles and 5 local effects. Local detectors expect specific subjects and framing. Connect a SAM mask to both Preview and Export to limit the final blend. |
+| [Multipass](example_workflows/Neb%20V3%20-%20Multipass.json) | 30 procedural scenes and 11 multipass renders. Try Screen at 40% to overlay a scene on video. The live WebGL viewer also includes browser-only Forest LOD and Terrain LOD. Duct Smoke uses a 28-step Jacobi pressure solve in V3. |
+| [LLM](example_workflows/Neb%20V3%20-%20LLM.json) | Tune numeric controls with a local model. Tested with Gemma 3 4B via Ollama. Leave the instruction blank to use only manual JSON overrides. |
+| [Functions](example_workflows/Neb%20V3%20-%20Functions.json) | Add a GLSL finishing pass. Browse 275 function names with dependencies, or use Sources to inspect any of the 182 original GLSL files. Connect the preset and function definitions to Director for a generated finish. |
+
+V3 requires a desktop OpenGL 4.5 session. The renderer runs in a separate process. Video export decodes with PyAV, transfers RGB16 frames through host memory and encodes HEVC Main 10 using NVENC. Audio is stream-copied. Use SDR constant-rate video starting at zero. V2 performance figures do not apply to this path.
+
+## Prompt workflows
+
 Turn a prompt into a GLSL video effect in ComfyUI. Run a small text model on the whole frame, or use a vision model and SAM 3.1 to isolate the subject. Edit the code, preview a few frames and render to HEVC Main 10 with audio copied from the original clip.
 
 [Guide en français](GUIDE-V2.md) · [SAM 3.1 et effets intégrés](GUIDE-SAM.md) · [Workflows](example_workflows)
@@ -22,7 +39,7 @@ From left to right, the included test clip, Text Lite with Gemma 3 4B, and Visio
 
 1. Install the pack in your ComfyUI directory. Keep only one copy. If upgrading an existing ComfyUI-NebShader folder, back up your own library and update that folder in place.
 2. Install the requirements with the Python interpreter used by ComfyUI. ComfyUI already provides PyTorch.
-3. Put FFmpeg and ffprobe on PATH. The GPU rendering path requires Vulkan, libplacebo with custom shaders, CUDA interop and hevc_nvenc. The optional local model runs in a separate server.
+3. Put FFmpeg and ffprobe on PATH. Export requires hevc_nvenc. V2 rendering and GLSL validation also require Vulkan, libplacebo with custom shaders and CUDA interop. The optional local model runs in a separate server.
 4. Copy example_workflows/Neb_disc.mp4 into ComfyUI/input for the demo. Restart ComfyUI, refresh the page and drag a workflow JSON onto the canvas.
 
 ```sh
@@ -70,6 +87,11 @@ The reference system uses Windows, ComfyUI 0.48.0, an RTX 5090 and a full FFmpeg
 Run adapter tests with `python -m unittest discover -s tests`. The tests simulate chat responses.
 
 ## Credits
+
+V3 includes all GLSL files from two pinned MIT projects. The [manifest](sources/manifest.json) records original paths and SHA-256 digests. These files include individual passes, helper modules and templates. The gallery exposes 57 renderable choices.
+
+- up0 · [video-edit-shaders](https://github.com/basakozsoy/video-edit-shaders/tree/d6f8b4ba4cae18e5e59dc232523f9d307eedd68c) · 14 GLSL files, vertex shader and adapted host logic. [License](sources/video/LICENSE) and [credits](sources/video/CREDITS.md).
+- up1 · [shader-skills](https://github.com/gokayfem/shader-skills/tree/b57fd269565ac76c9a53acea7cf9fced1c74ba43) · 168 GLSL files, glsl_tools.py, studies viewer and adapted rendering logic. [License](sources/LICENSE) and [credits](sources/CREDITS.md).
 
 The cel shading port adapts [video-edit-shaders](https://github.com/basakozsoy/video-edit-shaders). The 25 GLSL reference modules come from [Shader Skills](https://github.com/gokayfem/shader-skills/tree/b57fd269565ac76c9a53acea7cf9fced1c74ba43/skills/shader-art-coding/glsl). See [LICENSE.txt](LICENSE.txt) and [reference/LICENSE](reference/LICENSE). SAM 3.1 is provided by the native ComfyUI integration.
 

@@ -142,4 +142,3 @@ vec3 temporalClipVariance(vec3 hist, vec3 meanVal, vec3 sigmaVal, float gamma) {
 float temporalLuminance(vec3 linearRgb) {
     return dot(linearRgb, vec3(0.2126, 0.7152, 0.0722));
 }
-

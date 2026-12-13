@@ -132,13 +132,13 @@ class Local:
         return (("local", base, model, opts), "\n".join(ids))
 
 
-def chat(api, system, prompt, images, seed):
+def chat(api, system, prompt, images, seed, *, tuning=False):
     base, model, _, opts = api
     if not opts["vision"]:
         images = []
-    if opts["compact"]:
+    if opts["compact"] and not tuning:
         prompt = re.sub(
-            r"\nReference only, not imported:.*?(?=\nFix this shader body:|\Z)",
+            r"\n(?:Reference only, not imported|Automatic library functions, linked when called):.*?(?=\nFix this shader body:|\Z)",
             "",
             prompt,
             flags=re.S,

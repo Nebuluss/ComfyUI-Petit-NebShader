@@ -95,4 +95,3 @@ float braggPeakNm(float periodNm, float n, float cosIncidence) {
     float c = clamp(abs(cosIncidence), 0.0, 1.0);
     return 2.0 * periodNm * sqrt(max(n * n - 1.0 + c * c, 0.0));
 }
-

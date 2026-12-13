@@ -87,4 +87,3 @@ vec3 tonemapReinhard(vec3 c, float white) {
     float lt = l * (1.0 + l / (white * white)) / (1.0 + l);
     return clamp(c * (lt / max(l, 1e-6)), 0.0, 1.0);
 }
-

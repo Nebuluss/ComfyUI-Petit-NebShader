@@ -95,4 +95,3 @@ mat3 triangleTileWeights(vec2 p) {
                 vec3(base + vec2(1.0, 0.0), weights.y),
                 vec3(base + vec2(0.0, 1.0), weights.z));
 }
-
