@@ -1,5 +1,13 @@
 # Petit NebShader
 
+## Face tracking demo
+
+[![Clown makeup comparison, original on the left and tracked makeup on the right](example_workflows/Neb-Clown.jpg)](https://raw.githubusercontent.com/Nebuluss/ComfyUI-Petit-NebShader/main/example_workflows/Neb-Clown-Compare.mp4)
+
+[Watch the before-and-after video](https://raw.githubusercontent.com/Nebuluss/ComfyUI-Petit-NebShader/main/example_workflows/Neb-Clown-Compare.mp4) · 5 seconds · silent · 24 fps
+
+This prototype uses MediaPipe facial landmarks and a custom NebShader GLSL pass to keep the makeup aligned as the camera pulls back. It runs separately from the gallery presets.
+
 ## V3 gallery
 
 Open [Gallery](example_workflows/Neb%20V3%20-%20Gallery.json) and click **Browse gallery** on Neb V3 • Gallery. Select a thumbnail to change the workflow. No model is required. [Guide en français](GUIDE-V3.md)
