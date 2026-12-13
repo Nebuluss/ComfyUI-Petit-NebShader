@@ -1,0 +1,15 @@
+vec2 p = uv * size;
+float n1 = noise2(p * 0.012 + vec2(t * 0.04, -t * 0.025));
+float n2 = noise2(p * 0.035 + vec2(-t * 0.06, t * 0.05));
+float ripple = sin(p.y * 0.08 + n1 * 12.0 + t * 1.5) * 0.5 + 0.5;
+float ripple2 = sin(p.x * 0.05 - p.y * 0.03 + n2 * 8.0 - t * 0.8) * 0.5 + 0.5;
+float thinWave = ripple * 0.6 + ripple2 * 0.4;
+float thinMask = smoothstep(0.45, 0.55, thinWave) * (1.0-smoothstep(0.45, 0.55, thinWave));
+float goldPhase = sin(p.x * 0.015 + p.y * 0.01 + t * 0.6 + n1 * 4.0) * 0.5 + 0.5;
+float goldBand = smoothstep(0.3, 0.7, goldPhase);
+vec3 baseCol = mix(vec3(0.4, 0.05, 0.6), vec3(0.0, 0.5, 0.5), n1);
+vec3 goldCol = vec3(1.0, 0.75, 0.2);
+vec3 iriCol = mix(baseCol, goldCol, goldBand * 0.7);
+vec3 res = iriCol * (0.8 + thinWave * 0.4);
+res += goldCol * thinMask * 0.5;
+return clamp(res, 0.0, 1.0);

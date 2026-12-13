@@ -1,0 +1,937 @@
+{
+  "last_node_id": 21,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "title": "01   •   Vidéo originale",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        320,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1,
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "Neb_disc.mp4",
+        "video"
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 2,
+      "type": "NebShaderProxy",
+      "title": "02   •   Images pour le suivi",
+      "pos": [
+        380,
+        0
+      ],
+      "size": [
+        285,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tracking_frames",
+          "type": "IMAGE",
+          "links": [
+            3,
+            8,
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderProxy"
+      },
+      "widgets_values": [
+        768
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 3,
+      "type": "CheckpointLoaderSimple",
+      "title": "SAM 3.1   •   Multiplex",
+      "pos": [
+        0,
+        470
+      ],
+      "size": [
+        325,
+        125
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "sam3.1_multiplex_fp16.safetensors"
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "title": "03   •   Cible à suivre",
+      "pos": [
+        380,
+        455
+      ],
+      "size": [
+        290,
+        150
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "red circle"
+      ],
+      "color": "#4a3522",
+      "bgcolor": "#35291e"
+    },
+    {
+      "id": 5,
+      "type": "SAM3_VideoTrack",
+      "title": "04   •   Suivi SAM 3.1",
+      "pos": [
+        730,
+        345
+      ],
+      "size": [
+        300,
+        215
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "initial_mask",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SAM3_VideoTrack"
+      },
+      "widgets_values": [
+        0.35,
+        4,
+        5
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 6,
+      "type": "SAM3_TrackToMask",
+      "title": "05   •   Objets à conserver",
+      "pos": [
+        1080,
+        345
+      ],
+      "size": [
+        275,
+        100
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SAM3_TrackToMask"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 7,
+      "type": "NebShaderMatte",
+      "title": "06   •   Contour du masque",
+      "pos": [
+        1080,
+        515
+      ],
+      "size": [
+        275,
+        145
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderMatte"
+      },
+      "widgets_values": [
+        1,
+        1.5,
+        false
+      ],
+      "color": "#23374a",
+      "bgcolor": "#182632"
+    },
+    {
+      "id": 9,
+      "type": "NebShaderConnect",
+      "title": "Qwen local • Gestion VRAM",
+      "pos": [
+        385,
+        -310
+      ],
+      "size": [
+        275,
+        130
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NEB_LLM",
+          "type": "NEB_LLM",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderConnect"
+      },
+      "widgets_values": [
+        "Qwen local",
+        true,
+        true
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 10,
+      "type": "NebShaderDirector",
+      "title": "Direction artistique • Consigne en français",
+      "pos": [
+        720,
+        -190
+      ],
+      "size": [
+        350,
+        255
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "previous",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NEB_BRIEF",
+          "type": "NEB_BRIEF",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderDirector"
+      },
+      "widgets_values": [
+        "Crée un métal irisé violet et turquoise avec un reflet doré mobile et des ondulations fines. Le masque SAM isole déjà le sujet.",
+        1
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 11,
+      "type": "NebShaderGenerator",
+      "title": "Génération GLSL et réparation",
+      "pos": [
+        1130,
+        -225
+      ],
+      "size": [
+        290,
+        170
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "llm",
+          "type": "NEB_LLM",
+          "link": 9
+        },
+        {
+          "name": "brief",
+          "type": "NEB_BRIEF",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "glsl",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            11,
+            12
+          ]
+        },
+        {
+          "name": "log",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderGenerator"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        2
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 21,
+      "type": "PreviewAny",
+      "title": "Code généré • Copier pour modifier",
+      "pos": [
+        1460,
+        -385
+      ],
+      "size": [
+        405,
+        310
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 12,
+      "type": "NebShaderEditor",
+      "title": "Éditeur • Vide pour garder le code reçu",
+      "pos": [
+        1460,
+        0
+      ],
+      "size": [
+        405,
+        240
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "incoming",
+          "type": "STRING",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderEditor"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 13,
+      "type": "NebShaderValidator",
+      "title": "Compilation Vulkan",
+      "pos": [
+        1460,
+        310
+      ],
+      "size": [
+        300,
+        70
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "glsl",
+          "type": "STRING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderValidator"
+      },
+      "widgets_values": [],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 14,
+      "type": "NebShaderStack",
+      "title": "Calque • Intensité et masque SAM",
+      "pos": [
+        1460,
+        470
+      ],
+      "size": [
+        310,
+        145
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "glsl",
+          "type": "STRING",
+          "link": 14
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 15
+        },
+        {
+          "name": "previous",
+          "type": "NEB_STACK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NEB_STACK",
+          "type": "NEB_STACK",
+          "slot_index": 0,
+          "links": [
+            17,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderStack"
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 15,
+      "type": "NebShaderPreview",
+      "title": "Aperçu • Images réparties sur le plan",
+      "pos": [
+        1940,
+        0
+      ],
+      "size": [
+        320,
+        145
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "layers",
+          "type": "NEB_STACK",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderPreview"
+      },
+      "widgets_values": [
+        23.976,
+        3
+      ],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 16,
+      "type": "PreviewImage",
+      "title": "Résultat sur les images de suivi",
+      "pos": [
+        2320,
+        0
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [{"name":"images","type":"IMAGE","slot_index":0,"links":[]}],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#3d3049",
+      "bgcolor": "#281f33"
+    },
+    {
+      "id": 17,
+      "type": "NebShaderExport",
+      "title": "Export • HEVC Main 10 + audio",
+      "pos": [
+        1940,
+        270
+      ],
+      "size": [
+        325,
+        400
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "layers",
+          "type": "NEB_STACK",
+          "link": 19
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NebShaderExport"
+      },
+      "widgets_values": [
+        18,
+        "p4",
+        "NebShader/V2"
+      ],
+      "color": "#224339",
+      "bgcolor": "#152f27"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      3,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      2,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      1,
+      "MODEL"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      0,
+      "MASK"
+    ],
+    [
+      8,
+      2,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      9,
+      0,
+      11,
+      0,
+      "NEB_LLM"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      1,
+      "NEB_BRIEF"
+    ],
+    [
+      11,
+      11,
+      0,
+      21,
+      0,
+      "STRING"
+    ],
+    [
+      12,
+      11,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      13,
+      12,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      14,
+      13,
+      0,
+      14,
+      0,
+      "STRING"
+    ],
+    [
+      15,
+      7,
+      0,
+      14,
+      1,
+      "MASK"
+    ],
+    [
+      16,
+      2,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      14,
+      0,
+      15,
+      1,
+      "NEB_STACK"
+    ],
+    [
+      18,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      14,
+      0,
+      17,
+      0,
+      "NEB_STACK"
+    ],
+    [
+      20,
+      1,
+      0,
+      17,
+      1,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.48,
+      "offset": [
+        80,
+        465
+      ]
+    }
+  },
+  "version": 0.4
+}
+
+

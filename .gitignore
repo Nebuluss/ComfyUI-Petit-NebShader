@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.log
+*.gguf
+*.safetensors
+library/*.glsl
+!library/GoldRipple.glsl
+!library/Iris.glsl
+
